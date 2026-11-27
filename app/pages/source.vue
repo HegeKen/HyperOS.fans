@@ -23,7 +23,7 @@
           <h2 class="text-h6">2. {{ $t('source-code') }}</h2>
           <ul style="margin-left:20px;">
             <li>Web : <a href="https://github.com/HegeKen/HyperOS.fans">HyperOS.fans</a></li>
-            <li> {{ $t('data') }} <a href="https://github.com/HegeKen/HyperData">HyperData</a></li>
+            <li> {{ $t('data') }} <a href="https://github.com/HegeKen/miroms">HyperData → miroms</a></li>
           </ul>
         </v-card-text>
       </v-card>

@@ -4,6 +4,9 @@
 
 HyperOS (小米澎湃 OS) 是基于 Android™ 和 Xiaomi Vela (基于 NuttX 的 IoT OS) 融合构建的"人车家全生态"操作系统。本站旨在为爱好者提供最新的 ROM 动态以及相关资源。
 
+> [!IMPORTANT]
+> ROM 数据与维护脚本已迁移至 [miroms](https://github.com/HegeKen/miroms)。现有 HyperOS.fans 页面使用 V2 兼容接口，新接入推荐使用 V3 全量接口；旧路径对照见 [HyperData 迁移指南](https://github.com/HegeKen/HyperData#migration-guide--迁移指南)。
+
 ## ✨ 特性
 
 - 🚀 **基于 Nuxt 4 构建**：利用 Vue 3 和 Vite 提供极速的开发体验和卓越的性能。
@@ -24,8 +27,8 @@ HyperOS.fans/
 │   ├── plugins/            # Nuxt 插件
 │   └── assets/             # 静态资源
 ├── public/
-│   ├── data/               # ROM 数据（Git 子模块）
-│   │   ├── scripts/        # Python 数据采集脚本
+│   ├── data/               # 原 ROM 数据（HyperData Git 子模块）
+│   │   ├── scripts/        # 原 Python 数据采集脚本
 │   │   ├── devices/        # 设备信息 JSON
 │   │   ├── dev/            # 开发版周报数据
 │   │   └── assets/         # 设备图标
@@ -38,8 +41,18 @@ HyperOS.fans/
 ### 三层架构
 
 1. **Nuxt 前端**：基于 Vue 3 + Vuetify 的应用，负责展示 ROM 信息和用户交互。
-2. **Python 数据管道**：位于 `public/data/scripts/`，定期从小米服务器抓取 ROM 更新信息。
-3. **静态数据**：`public/data/` 目录作为 Git 子模块（HyperData），存储设备列表、ROM 版本等 JSON 文件。
+2. **Python 数据管道**：新管道由 [miroms/scripts](https://github.com/HegeKen/miroms/tree/master/scripts) 统一维护，原脚本保留在 `public/data/scripts/`。
+3. **数据访问**：线上页面通过 `https://api.miuier.com/api/v2` 获取数据；`public/data/` 子模块仍供既有脚本及 sitemap 本地回退使用。
+
+## 🔄 数据仓库迁移
+
+HyperData 已整合到 [miroms](https://github.com/HegeKen/miroms)，完整目录、字段和脚本说明见 [miroms README](https://github.com/HegeKen/miroms/blob/master/README.md)。
+
+- **现有 HyperOS.fans 接入**：将原 `public/data/` 下的设备、周更等 JSON 映射到 `https://api.miuier.com/api/v2/` 对应路径；机型图片改用 `https://api.miuier.com/images/`。
+- **新接入**：推荐使用同时覆盖 MIUI 与 HyperOS 的 `https://api.miuier.com/api/v3`，其字段结构与 V2 不同。
+- **逐项路径对照与示例**：见 [HyperData 迁移指南](https://github.com/HegeKen/HyperData#migration-guide--迁移指南)。
+
+当前无需仅为迁移 API 而移除 `public/data` 子模块；服务端 sitemap 在网络异常时仍会使用其中的本地数据。
 
 ## �🛠️ 技术栈
 
