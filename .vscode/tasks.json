@@ -38,10 +38,10 @@
 			"problemMatcher": []
 		},
 		{
-			"label": "run-XFUFull",
+			"label": "run-importRSS",
 			"type": "shell",
 			"command": "python3",
-			"args": ["${workspaceFolder}/public/data/scripts/XFUFull.py"],
+			"args": ["${workspaceFolder}/public/data/scripts/import_rss_roms.py"],
 			"group": "build",
 			"presentation": {
 				"reveal": "always",
@@ -93,7 +93,7 @@
 				"run-getNewBranch",
 				"run-OTAFormer",
 				"run-OTAFull",
-				"run-XFUFull",
+				"run-importRSS",
 				"run-getCurrentFastboot",
 				"run-aspatch",
 				"run-Changelog"
